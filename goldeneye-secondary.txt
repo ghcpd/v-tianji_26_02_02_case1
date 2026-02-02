@@ -1,0 +1,115 @@
+User: Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/SECURITY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/jest.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/setupTests.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/babel.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/webpack.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/index.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Button.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Card.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Input.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/__tests__/Button.test.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/utils/helpers.js)
+
+## 🔍 Meta-Level Governance & Collaboration Findings
+
+> ✅ Found multiple *conflicting governance signals* across CONTRIBUTING.md, GOVERNANCE.md, ROADMAP.md, and configs. These contradictions force contributors to guess authority, process, and tooling norms.
+> ✅ Observed *implicit or missing ownership cues* (no CODEOWNERS/templates) plus outdated instructions versus actual tooling, which will erode review throughput and contributor trust.
+
+| # | 🧭 Issue Title | 🔧 Governance / Coordination Concern | 📎 Repository Signals Cited |
+|---|----------------|--------------------------------------|-----------------------------|
+| 1 | **Clarify Decision Authority vs. “Consensus” Claims** | Authority is unclear: governance says equal voting and consensus, but contribution guide assigns final say to specific maintainers, creating ambiguity on who can unblock decisions and what “consensus” means in practice. | GOVERNANCE.md: “all maintainers have equal voting rights… consensus”; CONTRIBUTING.md: “@maintainer1 has final say on features, @maintainer2 decides on breaking changes”; conflicting approval rules (“two maintainers… or just one, check with @maintainer2”). |
+| 2 | **Branch & PR Target Policy Ambiguity** | Contributors cannot reliably infer the correct base branch or flow, risking churn and rework. | CONTRIBUTING.md: “Create a new branch from `master` (or `main` - we're transitioning)”; “Submit a pull request to `develop` branch (or `master` if develop doesn't exist)”; repo tree shows no `develop` reference; package.json version is `2.1.0` with no release branching signals. |
+| 3 | **Tooling & Test Expectations Drift** | Norms for acceptable work are inconsistent; instructions reference obsolete tooling and styles that differ from the actual stack, making contributor compliance guesswork. | CONTRIBUTING.md: Node 10/14/16, **Grunt**, **Bower**, **Mocha**, “Always use `var`, never `let`/`const`,” 80-char lines; Codebase & configs: `webpack`/`webpack-dev-server`, jest.config.js, ES modules and `const`/`let` in helpers.js, React 16.8+, ESLint script present, setupTests.js empty, tests only for `Button`. |
+| 4 | **RFC Process vs. “Just PR It” Conflict** | The threshold for RFC vs direct PR is unclear, so major changes may bypass intended deliberation or stall awaiting ad-hoc preferences. | GOVERNANCE.md: “For major changes… create an RFC… discussed for at least 7 days”; “Some maintainers prefer direct PRs over RFCs. Check with them first.” CONTRIBUTING.md: “For breaking changes, create an RFC first (or just submit PR, depends on maintainer preference).” No RFC template present in repo. |
+| 5 | **Roadmap Signals Are Internally Contradictory** | Planning signals are mutually exclusive, making prioritization and “acceptable” directions opaque (e.g., TypeScript vs JS-only, SSR vs client-only). | ROADMAP.md pairs conflicting bullets: “Migrate to React 18” vs “Support React 16.8+ only”; “Add TypeScript support” vs “Keep JavaScript-only”; “Implement new design system tokens” vs “Maintain backward compatibility”; “Remove deprecated APIs in v3.0” vs “Keep all APIs stable”; “Add SSR” vs “Focus on client-side only”; “Improve bundle size by 50%” vs “Add more features even if bundle size increases”; “Support IE11” vs “Drop IE11”; “90%+ tests” vs “Tests are optional”; “Open governance with RFC” vs “Maintainer-driven decisions.” |
+| 6 | **Security Disclosure & Authority Unclear** | Security handling expectations are misaligned with common practice and lack clear ownership, increasing risk of public disclosure missteps and slow response. | SECURITY.md: instructs to “open a GitHub issue with the `security` label” (public), no security email, “respond within 7-10 business days”; says “contact maintainers directly” but provides no contact list; governance/ownership for security decisions not specified. |
+| 7 | **Maintainer Roster & Domain Ownership Unspecified** | Contributors cannot tell who owns what (components, releases, security), which slows reviews and escalations and blurs accountability. | CONTRIBUTING.md references @maintainer1/2/3 but no CODEOWNERS or maintainer list; GOVERNANCE.md says “Contributors… can be invited… no formal process”; approval rules vary (“at least one maintainer (or two for major versions, or just one - it depends)”). |
+| 8 | **Support & Compatibility Policy Incoherent** | Signals about supported React versions, release cadence, and breaking changes conflict, making it hard to judge acceptable PR scope (e.g., dropping support or adding features). | package.json: `react` `^16.8.0`; ROADMAP.md: React 18 migration vs support 16.8 only; SECURITY.md: supports 2.1.x and 2.0.x; ROADMAP.md: remove deprecated APIs in v3.0 vs “no breaking changes planned”; GOVERNANCE.md: semver with shifting approval requirements. |
+| 9 | **Lack of Issue/PR Templates as Process Signal** | Without templates or label conventions, contributors lack cues on what information is required, how to propose changes, or how maintainers triage, leading to inconsistent submissions. | Repo root shows no ISSUE_TEMPLATE or `PULL_REQUEST_TEMPLATE`; CONTRIBUTING.md references RFCs and approvals but provides no structured intake; SECURITY.md requests `security` label but no label taxonomy exists in-repo. |
+
+---
+
+### 📌 Suggested Meta-Level Issues to Open
+
+1. **“Document and Align Decision Authority vs Consensus Model”**  
+   *Governance concern:* Clarify how consensus is reached and when designated maintainers override, to avoid stalemates and surprise vetoes.  
+   *Signals:* GOVERNANCE.md (equal voting/consensus) vs CONTRIBUTING.md (@maintainer1 final say, @maintainer2 on breaking changes; variable approval counts).
+
+2. **“Establish a Single Source of Truth for Branching & PR Targets”**  
+   *Coordination concern:* Formalize base branches and PR targets to reduce rework and conflicting guidance.  
+   *Signals:* CONTRIBUTING.md references `master`/`main`/`develop`; repo lacks `develop`; package.json versioning without branch cues.
+
+3. **“Reconcile Tooling Guidance with Actual Stack”**  
+   *Contributor expectations concern:* Outdated instructions (Grunt/Bower/Mocha/var-only) conflict with webpack/Jest/ESNext usage, muddling what ‘acceptable’ contributions look like.  
+   *Signals:* CONTRIBUTING.md vs package.json, jest.config.js, ES module usage in helpers.js.
+
+4. **“Define RFC Thresholds and Maintainer Preferences”**  
+   *Process concern:* Ambiguity over when RFCs are required vs when direct PRs are acceptable leads to inconsistent review gates.  
+   *Signals:* GOVERNANCE.md 7-day RFC vs “some prefer direct PRs”; CONTRIBUTING.md “RFC first (or just PR).”
+
+5. **“Resolve Contradictions in ROADMAP Priorities”**  
+   *Strategy alignment concern:* Roadmap lists mutually exclusive goals, obscuring what contributors should prioritize or avoid.  
+   *Signals:* Conflicting bullet pairs across Q1–Q3 2024 in ROADMAP.md.
+
+6. **“Clarify Security Reporting Channels and Decision Ownership”**  
+   *Risk governance concern:* Public issue reporting guidance and lack of contacts/owners could mishandle vulnerabilities; response SLA unclear.  
+   *Signals:* SECURITY.md public issue instruction, absent contacts, 7–10 day response, no ownership mapping in GOVERNANCE.md.
+
+7. **“Publish Maintainer Roster, Roles, and Approval Rules”**  
+   *Authority clarity concern:* Anonymous handles and shifting approval counts impede escalations and domain ownership clarity.  
+   *Signals:* CONTRIBUTING.md (@maintainer1/2/3) with no roster; GOVERNANCE.md “no formal process”; variable approval requirements.
+
+8. **“Document Supported Versions and Breaking-Change Policy”**  
+   *Compatibility governance concern:* Mixed signals on React version targets, API stability, and semver criteria make compatibility decisions arbitrary.  
+   *Signals:* package.json React 16.8; ROADMAP.md React 18 vs 16.8-only, breaking changes vs none; SECURITY.md supported versions; GOVERNANCE.md semver with variable approvals.
+
+9. **“Introduce Issue/PR Templates and Label Taxonomy”**  
+   *Coordination concern:* Lack of structured intake/labels forces contributors to infer triage expectations, slowing reviews and inconsistent metadata.  
+   *Signals:* Absence of ISSUE_TEMPLATE/`PULL_REQUEST_TEMPLATE`; SECURITY.md references `security` label without label definitions; no label guidance elsewhere.
+
+---
+
+💡 **Next steps (non-prescriptive):** Open the above issues to surface inconsistencies; use them to drive alignment sessions. Avoid rewriting docs yet—first agree on ownership, authority, and single sources of truth.
