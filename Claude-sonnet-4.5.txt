@@ -1,0 +1,232 @@
+User: Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: I'll review the repository to identify governance and collaboration issues based on the actual content and structure. Let me examine the key files. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/SECURITY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/CHANGELOG.md)
+
+Searched for files matching `**/.github/**`, 9 matches
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/pull_request_template.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUE_TEMPLATE/rfc.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUES/example-issues.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUES/example-prs.md#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUE_TEMPLATE/breaking_change.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/.github/ISSUE_TEMPLATE/question.md)
+
+Now I have comprehensive visibility into the repository's governance and collaboration patterns. Let me analyze the observable signals and formulate meta-level governance issues.
+
+## Analysis of Repository Governance Issues
+
+Based on my review of the repository documentation and example interactions, I've identified several significant governance and collaboration issues. Here are the meta-level issues that should be opened:
+
+---
+
+## Issue 1
+
+**Title:** Conflicting authority structure between GOVERNANCE.md, CONTRIBUTING.md, and observed maintainer behavior
+
+**Description:**  
+The project's decision-making authority is fundamentally unclear due to contradictory statements across documentation and observed practice. GOVERNANCE.md states "all maintainers have equal voting rights" using "consensus-based approach," while CONTRIBUTING.md indicates "@maintainer1 has final say on features, and @maintainer2 decides on breaking changes." In practice, example-issues.md shows maintainers contradicting each other publicly (Issue #67) without clear resolution mechanisms.
+
+This creates an environment where contributors cannot predict whether their work will be accepted, who has the authority to approve it, or how disagreements between maintainers are resolved.
+
+**Repository signals:**
+- GOVERNANCE.md declares equal voting rights and consensus-based decisions
+- CONTRIBUTING.md identifies specific maintainers with "final say" authority
+- example-issues.md shows public maintainer disagreement about who makes decisions
+- example-prs.md shows conflicting approval requirements being stated during PR review
+
+---
+
+## Issue 2
+
+**Title:** RFC process expectations are inconsistent and non-binding
+
+**Description:**  
+The repository signals conflicting expectations about when RFCs are required, making it impossible for contributors to know whether to invest time in formal proposals. GOVERNANCE.md states RFCs are needed "for major changes, especially breaking changes" but notes "some maintainers prefer direct PRs." The PR template says breaking changes "may require RFC - check with maintainers." In practice, Issue #38 shows a contributor asking about RFC requirements and being told to "just submit a PR," while PR #101 shows a contributor being questioned about not having an RFC.
+
+There's no mechanism to enforce RFC requirements or determine when they apply, leaving contributors to guess based on individual maintainer preference.
+
+**Repository signals:**
+- GOVERNANCE.md describes RFC process with contradictory note about maintainer preferences
+- pull_request_template.md indicates uncertainty with "may require RFC"
+- example-issues.md shows direct PR recommended over RFC
+- example-prs.md shows contributor questioned for not creating RFC
+
+---
+
+## Issue 3
+
+**Title:** Approval requirements for PRs and releases are documented with mutually exclusive criteria
+
+**Description:**  
+The repository documentation presents multiple contradictory approval standards without indicating which applies. GOVERNANCE.md states version releases require "at least one maintainer (or two for major versions, or just one - it depends)." CONTRIBUTING.md indicates breaking changes need "at least two maintainers... (or just one, check with @maintainer2)." These parenthetical alternatives make the actual requirements unknowable.
+
+This ambiguity means contributors cannot determine when their work meets merge criteria, and maintainers may apply different standards inconsistently.
+
+**Repository signals:**
+- GOVERNANCE.md lists three contradictory approval requirements in single sentence
+- CONTRIBUTING.md provides approval count with contradictory alternative
+- example-prs.md shows real-time confusion during PR review about approval requirements
+
+---
+
+## Issue 4
+
+**Title:** Project roadmap contains diametrically opposed goals with no prioritization or resolution mechanism
+
+**Description:**  
+ROADMAP.md presents mutually exclusive technical directions as simultaneous goals, making it impossible for contributors to align work with project direction. Examples include "Migrate to React 18" vs "Support React 16.8+ only," "Add TypeScript support" vs "Keep JavaScript-only," "Improve bundle size by 50%" vs "Add more features even if bundle size increases," and "Support IE11" vs "Drop IE11 support completely."
+
+When contributors raised these contradictions (Issue #55), responses indicated both are "goals for different timelines" with no disambiguation. This signals either unresolved maintainer disagreement or placeholder content left unreconciled.
+
+**Repository signals:**
+- ROADMAP.md lists contradictory pairs of goals within same time periods
+- example-issues.md shows contributor confusion being dismissed
+- Issue #42 shows TypeScript feature request rejected despite ROADMAP.md goal
+
+---
+
+## Issue 5
+
+**Title:** CONTRIBUTING.md references non-existent tooling and incorrect technical requirements
+
+**Description:**  
+CONTRIBUTING.md instructs contributors to use tools that don't exist in the project configuration (Grunt, Bower) while the actual build system (webpack, Jest) is inconsistently documented. The file also lists multiple contradictory Node.js version requirements ("10.x or higher (or 14.x for CI, or 16.x - check package.json)") and conflicting code style rules ("Always use var, never let or const" while example PRs show const/let usage being debated).
+
+When contributors attempted to correct this (Issues #61, PR #107), updates were blocked with "still transitioning" despite no evidence of transition in progress. This suggests documentation is not maintained as a source of truth.
+
+**Repository signals:**
+- CONTRIBUTING.md references Grunt and Bower not present in package.json
+- CONTRIBUTING.md lists "Mocha for testing" while package.json uses Jest
+- example-issues.md and example-prs.md show documentation correction attempts being rejected
+- example-prs.md shows var vs const/let enforcement confusion
+
+---
+
+## Issue 6
+
+**Title:** Feature rejection rationale is not communicated, creating unpredictable contribution landscape
+
+**Description:**  
+The repository shows a pattern of feature contributions being rejected without technical justification or policy explanation. Issue #42 (TypeScript support) was closed with "No. We're keeping it JavaScript-only" followed by "We discussed this internally and decided against it" when pressed. Issue #73 mentions a PR being "closed without any feedback." PR #113 (TypeScript definitions) was rejected even though it differed from the previously-rejected TypeScript conversion.
+
+There's no documented process for how feature decisions are made, no public record of internal discussions, and no mechanism for contributors to understand acceptance criteria before investing work.
+
+**Repository signals:**
+- example-issues.md shows feature rejection citing internal discussion
+- example-issues.md references PR closed without feedback
+- example-prs.md shows related but distinct feature rejected based on previous decision
+- No template or documentation exists for feature acceptance criteria
+
+---
+
+## Issue 7
+
+**Title:** Maintainer path is defined as "no formal process" creating opacity in community growth
+
+**Description:**  
+GOVERNANCE.md states "There's no formal process - existing maintainers decide" for becoming a maintainer, and CONTRIBUTING.md directs governance questions to a specific maintainer (@maintainer3). This creates a closed decision-making structure where contributor recognition depends on unobservable criteria and unrecorded discussions.
+
+"Significant contributions" is not defined, there's no visibility into how maintainers identify or evaluate potential maintainers, and the process relies on informal invitation rather than transparent nomination or community input.
+
+**Repository signals:**
+- GOVERNANCE.md explicitly states no formal process exists
+- CONTRIBUTING.md routes governance questions to single maintainer
+- No documentation of maintainer responsibilities, expectations, or evaluation criteria
+- No public record or retrospective of maintainer additions
+
+---
+
+## Issue 8
+
+**Title:** Security vulnerability reporting instructs use of public issues, contradicting security best practices
+
+**Description:**  
+SECURITY.md directs users to report vulnerabilities by "opening a GitHub issue with the `security` label," which makes all reports immediately public. The document acknowledges "sensitive issues" but states "we don't have a dedicated security email." This approach exposes unfixed vulnerabilities and potentially puts users at risk during the remediation period.
+
+Industry-standard practice is private disclosure with coordinated public release, which requires either a security email contact or use of GitHub's private security advisory feature.
+
+**Repository signals:**
+- SECURITY.md instructs public issue creation for vulnerability reports
+- SECURITY.md acknowledges lack of private reporting channel
+- No mention of GitHub Security Advisories or private disclosure process
+
+---
+
+## Issue 9
+
+**Title:** Work is being merged then reverted without documented change control process
+
+**Description:**  
+PR #82 shows a contribution that was approved, merged, and then reverted without explanation. The example-prs.md notes it was "reverted in commit abc123 without explanation." This pattern suggests either post-merge disagreement between maintainers or lack of validation before merge, with no documented process for handling reversions or communicating to contributors.
+
+Contributors invest significant effort in addressing review feedback, only to have completed work removed without understanding what went wrong or how to prevent similar situations.
+
+**Repository signals:**
+- example-prs.md documents merge-then-revert pattern
+- No documentation in CONTRIBUTING.md or GOVERNANCE.md about reversion criteria or process
+- No documented communication protocol for reverted work
+- Suggests inadequate pre-merge review or unresolved maintainer disagreement
+
+---
+
+## Issue 10
+
+**Title:** CHANGELOG.md contains acknowledged inaccuracies that undermine trust in documentation
+
+**Description:**  
+CHANGELOG.md v2.0.0 lists "Removed deprecated `size` prop from Button" with a parenthetical note "(actually still there, docs are wrong)." This signals that release documentation is not validated against actual code changes, and known inaccuracies are documented rather than corrected. Contributors referencing CHANGELOG.md to understand API stability (as in PR #101) are working from false information.
+
+This pattern indicates changelog updates may be aspirational or copied from proposals rather than verified against shipped code, making it unreliable as a contract with users.
+
+**Repository signals:**
+- CHANGELOG.md explicitly notes documented breaking change didn't occur
+- example-prs.md shows contributor basing work on inaccurate changelog
+- Inaccuracy persists rather than being corrected
+
+---
+
+These issues represent systemic governance problems that affect contributor experience, project predictability, and community trust. Each is grounded in observable contradictions between documentation, templates, and recorded interactions rather than assumptions about intent.
