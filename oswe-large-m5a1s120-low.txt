@@ -1,0 +1,67 @@
+User: Prompt
+You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/SECURITY.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/jest.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/babel.config.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Button.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Card.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/Input.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/index.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/setupTests.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/src/components/__tests__/Button.test.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_02_case1/webpack.config.js)
+
+## 🔧 Meta-Level Governance & Collaboration Issues
+
+| ⚠️ Issue Title | 🧭 Governance Concern | 🔎 Observable Signals |
+|---|---|---|
+| **Clarify decision authority vs. “consensus”** | Decision rights conflict: GOVERNANCE.md says equal voting/consensus, while CONTRIBUTING.md assigns final say on features to `@maintainer1` and breaking changes to `@maintainer2`, plus varying approval counts (1 vs 2 “or depends”). Contributors can’t infer who decides what. | CONTRIBUTING.md (final say assignments, 7–10 day SLA, “or just one, check with @maintainer2”), GOVERNANCE.md (equal votes, consensus, “or just one – it depends”). |
+| **Resolve branch/PR target ambiguity** | Coordination risk: contributors are told to branch from `master` (or `main`) and target `develop` (or `master if develop doesn’t exist). Lack of a declared default branch or visible `develop` branch leads to PR churn and gatekeeping ambiguity. | CONTRIBUTING.md (mixed branch names, conditional PR targets). No branch strategy artifacts in repo tree (.github configs absent). |
+| **Unify tooling & test stack expectations** | Source-of-truth drift: docs mandate Node 10/14/16, Grunt, Bower, Mocha, `var`-only style, yet the codebase runs Webpack/Jest/ES modules/JSX with `const`/React Testing Library. New contributors can’t tell which stack is authoritative. | CONTRIBUTING.md (Grunt/Bower/Mocha/`var`), package.json (Webpack/Jest/Eslint), webpack.config.js, jest.config.js, Button.test.js (JSX, `const`). No Gruntfile/Bower config present. |
+| **Clean up contradictory roadmap priorities** | Strategic ambiguity: roadmap lists mutually exclusive items (React 18 vs support 16.8+, add TS vs JS-only, SSR vs client-only, IE11 support vs drop, 90% tests vs “tests optional”, keep APIs stable vs remove deprecated APIs). Timelines (Q1–Q3 2024) are stale as of Feb 2026, so contributors can’t align proposals with current priorities. | ROADMAP.md (paired contradictory bullets per quarter; dated 2024). Current date Feb 2026. |
+| **Formalize RFC expectations & artifacts** | Process inconsistency: RFCs are “required” for breaking changes (7-day discussion), yet contributors are told “or just submit PR, depends on maintainer preference” and “some maintainers prefer direct PRs.” No RFC template exists, leaving contributors to guess the bar. | GOVERNANCE.md (RFC required, 7-day discussion, “check with them first”), CONTRIBUTING.md (“or just submit PR”), absence of RFC template in repo. |
+| **Define security reporting channel & ownership** | Risk management gap: SECURITY.md directs reporters to open public GitHub issues with a `security` label and gives a 7–10 business day response SLA, with no private channel or named owner. That discourages responsible disclosure and obscures who triages security. | SECURITY.md (public issues for vulns, no email, 7–10 day SLA), absence of security contact/role elsewhere. |
+| **Surface maintainer roles & contact points** | Authority discoverability: docs reference `@maintainer1/2/3` without listing maintainers or scope. No `CODEOWNERS`, maintainer list, or responsibility matrix. Contributors can’t escalate or route questions reliably. | CONTRIBUTING.md (contact @maintainer1/3, decisions by @maintainer2), GOVERNANCE.md (equal maintainers, no roster), absence of ownership files (`CODEOWNERS`, MAINTAINERS.md). |
+| **Publish contributor-facing triage labels/templates** | Expectations unclear: there are no issue/PR templates or documented label taxonomy, yet contributors are told to “open an issue,” “create RFC,” “label security,” with no visible cues for “good first issue,” breaking change process, or acceptance criteria. | Repo tree lacks ISSUE_TEMPLATE, PR templates, label docs; SECURITY.md references a `security` label not described elsewhere; CONTRIBUTING.md references RFCs without template. |
+
+> 💡 These are framed as meta-level coordination issues to open as governance tickets—no feature or code changes proposed.
